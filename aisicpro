@@ -1,0 +1,21 @@
+import streamlit as st
+
+st.title("Architectural Man-Hours Calculator")
+st.subheader("Estimare resurse bazată pe date statistice")
+
+# 1. Câmpuri de introducere date
+col1, col2 = st.columns(2)
+with col1:
+    tip_proiect = st.selectbox("Tipul Proiectului", ["Locuințe", "Birouri", "Sănătate", "Învățământ", "Industrial"])
+    suprafata = st.number_input("Suprafața Desfășurată (mp)", min_value=1, value=100)
+
+with col2:
+    faze = st.multiselect("Fazele proiectului", ["S.f.", "D.A.L.I.", "D.T.A.C.", "P.Th.", "D.E.", "A.T."])
+
+# 2. Buton de calcul
+if st.button("Calculează Necesar Ore"):
+    # Aici aplicația trimite datele către API-ul Gemini configurat anterior
+    st.info(f"Se calculează resursele pentru {tip_proiect} la o suprafață de {suprafata} mp...")
+    
+    # Rezultatul va fi afișat aici sub formă de tabel
+    st.table({"Faza": faze, "Ore Estimate": "Va fi populat de AI"})
